@@ -1,0 +1,148 @@
+name: Sync Forum Laws (1-Click PR)
+
+on:
+  repository_dispatch:
+    types: [sync-laws]
+  workflow_dispatch:
+    inputs:
+      server:
+        description: "Server ID (e.g. los-angeles)"
+        required: true
+        default: "los-angeles"
+      code:
+        description: "Code ID (UK, AK, DK, PK)"
+        required: true
+        default: "UK"
+      pages_gzip_b64:
+        description: "Base64(gzip(JSON)) of OP posts from forum-exporter (leave blank if using staging_branch)"
+        required: false
+        default: ""
+      staging_branch:
+        description: "Optional temporary staging branch containing large compressed payload"
+        required: false
+        default: ""
+      staging_path:
+        description: "Optional path to compressed payload on staging_branch"
+        required: false
+        default: ".sync_staging/payload.json.gz"
+      source_url:
+        description: "Optional XenForo thread URL"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-and-open-pr:
+    name: Parse Forum Payload & Create PR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install --upgrade pip && pip install "beautifulsoup4>=4.12.0"
+
+      - name: Extract dispatch / workflow payload safely
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+          INPUT_SERVER: ${{ inputs.server }}
+          INPUT_CODE: ${{ inputs.code }}
+          INPUT_GZIP_B64: ${{ inputs.pages_gzip_b64 }}
+          INPUT_STAGING_BRANCH: ${{ inputs.staging_branch }}
+          INPUT_STAGING_PATH: ${{ inputs.staging_path }}
+          INPUT_SOURCE_URL: ${{ inputs.source_url }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re
+
+          if os.environ["EVENT_NAME"] == "repository_dispatch":
+              payload = json.loads(os.environ["DISPATCH_PAYLOAD"] or "{}")
+          else:
+              payload = {
+                  "server": os.environ["INPUT_SERVER"],
+                  "code": os.environ["INPUT_CODE"],
+                  "pages_gzip_b64": os.environ["INPUT_GZIP_B64"],
+                  "staging_branch": os.environ["INPUT_STAGING_BRANCH"],
+                  "staging_path": os.environ["INPUT_STAGING_PATH"],
+                  "source_url": os.environ["INPUT_SOURCE_URL"],
+              }
+
+          server = str(payload.get("server", "")).strip()
+          code = str(payload.get("code", "")).strip().upper()
+          staging_branch = str(payload.get("staging_branch", "")).strip()
+          staging_path = str(payload.get("staging_path", ".sync_staging/payload.json.gz")).strip()
+
+          if not re.fullmatch(r"[a-z0-9-]+", server):
+              raise SystemExit(f"Invalid server id: {server!r}")
+          if not re.fullmatch(r"[A-Z0-9_]+", code):
+              raise SystemExit(f"Invalid code id: {code!r}")
+          if staging_branch and not re.fullmatch(r"sync-staging/[a-zA-Z0-9._/-]+", staging_branch):
+              raise SystemExit(f"Invalid staging branch name: {staging_branch!r}")
+
+          pathlib.Path("/tmp/sync_payload.json").write_text(
+              json.dumps(payload, ensure_ascii=False), encoding="utf-8"
+          )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"server={server}\n")
+              fh.write(f"code={code}\n")
+              fh.write(f"staging_branch={staging_branch}\n")
+              fh.write(f"staging_path={staging_path}\n")
+          PY
+
+      - name: Fetch large staging payload if referenced
+        if: steps.meta.outputs.staging_branch != ''
+        env:
+          STAGING_BRANCH: ${{ steps.meta.outputs.staging_branch }}
+          STAGING_PATH: ${{ steps.meta.outputs.staging_path }}
+        run: |
+          git fetch --depth=1 origin "$STAGING_BRANCH"
+          git show "origin/${STAGING_BRANCH}:${STAGING_PATH}" > /tmp/staging_payload.gz
+
+      - name: Run build_db (--merge-existing), validator & generate article diff
+        env:
+          STAGING_BRANCH: ${{ steps.meta.outputs.staging_branch }}
+        run: |
+          if [ -n "$STAGING_BRANCH" ]; then
+            python tools/parser/sync_ingest.py \
+              --payload-file /tmp/sync_payload.json \
+              --staging-file /tmp/staging_payload.gz \
+              --pr-body-out /tmp/pr_body.md
+          else
+            python tools/parser/sync_ingest.py \
+              --payload-file /tmp/sync_payload.json \
+              --pr-body-out /tmp/pr_body.md
+          fi
+
+      - name: Run parser & glyph coverage unit tests
+        run: python -m unittest discover -s tools/parser/tests -v
+
+      - name: Open or update Pull Request with diff summary
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "data(${{ steps.meta.outputs.server }}): обновление ${{ steps.meta.outputs.code }}"
+          branch: "sync/${{ steps.meta.outputs.server }}-${{ steps.meta.outputs.code }}"
+          delete-branch: true
+          title: "data(${{ steps.meta.outputs.server }}): обновление ${{ steps.meta.outputs.code }}"
+          body-path: /tmp/pr_body.md
+          add-paths: data/
+          labels: law-update
+
+      - name: Clean up temporary staging branch
+        if: always() && steps.meta.outputs.staging_branch != ''
+        env:
+          STAGING_BRANCH: ${{ steps.meta.outputs.staging_branch }}
+        run: git push origin --delete "$STAGING_BRANCH" || true

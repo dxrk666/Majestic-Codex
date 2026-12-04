@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "server": {
+    "id": "los-angeles",
+    "name": "Los Angeles",
+    "calc_rules": {
+      "stars_mode": "max",
+      "term_mode": "max",
+      "fine_mode": "sum",
+      "max_stars": 5,
+      "max_term_minutes": 50,
+      "year_to_minutes": 10,
+      "month_to_minutes": 1,
+      "criminal_record_min_stars": 4,
+      "bail_per_star": 30000,
+      "bail_by_stars": {
+        "1": 30000,
+        "2": 60000,
+        "3": 90000,
+        "4": 125000,
+        "5": null
+      }
+    }
+  },
+  "timers": [
+    {
+      "id": "lawyer_reply",
+      "label": "Адвокат (ответ)",
+      "duration_sec": 180,
+      "group": "primary"
+    },
+    {
+      "id": "lawyer_arrive",
+      "label": "Адвокат (приезд)",
+      "duration_sec": 420,
+      "group": "primary"
+    },
+    {
+      "id": "prosecutor",
+      "label": "Прокурор",
+      "duration_sec": 600,
+      "group": "primary"
+    },
+    {
+      "id": "chief",
+      "label": "Начальство",
+      "duration_sec": 600,
+      "group": "primary"
+    },
+    {
+      "id": "detention",
+      "label": "Задержание (лимит)",
+      "duration_sec": 3600,
+      "group": "primary"
+    },
+    {
+      "id": "phone_call",
+      "label": "Звонок",
+      "duration_sec": 180,
+      "group": "secondary"
+    },
+    {
+      "id": "conf_talk",
+      "label": "Конф. беседа",
+      "duration_sec": 300,
+      "group": "secondary"
+    }
+  ],
+  "codes": [
+    {
+      "id": "UK",
+      "short_name": "УК",
+      "name": "Уголовный кодекс",
+      "has_jurisdiction": true,
+      "has_punishments": true,
+      "allow_bare_numbers": true,
+      "min_articles": 80,
+      "source_url": "https://forum.majestic-rp.ru/threads/ugolovnyi-kodeks-shtata-san-andreas.3637184/"
+    },
+    {
+      "id": "AK",
+      "short_name": "АК",
+      "name": "Административный кодекс",
+      "has_jurisdiction": false,
+      "has_punishments": true,
+      "min_articles": 50,
+      "source_url": "https://forum.majestic-rp.ru/threads/administrativnyi-kodeks-shtata-san-andreas.3660458/"
+    },
+    {
+      "id": "DK",
+      "short_name": "ДК",
+      "name": "Дорожный кодекс",
+      "has_jurisdiction": false,
+      "has_punishments": true,
+      "min_articles": 50,
+      "source_url": "https://forum.majestic-rp.ru/threads/dorozhnyi-kodeks-shtata-san-andreas.3648220/"
+    },
+    {
+      "id": "PK",
+      "short_name": "ПК",
+      "name": "Процессуальный кодекс",
+      "has_jurisdiction": false,
+      "has_punishments": false,
+      "chapter_scoped_numbers": true,
+      "allow_punkt_parts": true,
+      "min_articles": 50,
+      "source_url": "https://forum.majestic-rp.ru/threads/protsessual-nyi-kodeks-shtata-san-andreas.3642168/"
+    }
+  ],
+  "cheatsheets": [
+    {
+      "id": "miranda",
+      "title": "Правило Миранды (ПК Гл. IV ст. 1)",
+      "copyable": true,
+      "content": "Вы имеете право хранить молчание. Всё, что вы скажете, будет использовано против вас. Вы имеете право на адвоката. Если вы не можете оплатить услуги адвоката, он будет предоставлен вам государством. Также вы имеете право на один телефонный звонок. Вам ясны ваши права?"
+    },
+    {
+      "id": "miranda_as",
+      "title": "Уведомление по ордеру AS (ПК Гл. IV ст. 1.1)",
+      "copyable": true,
+      "content": "Вы задержаны на основании ордера типа AS № [номер ордера], выданного [наименование органа, выдавшего ордер]. Вы имеете право хранить молчание. Ваши показания могут быть использованы в материалах дела. Вы вправе знать основание задержания и обжаловать законность процессуальных действий. При исполнении данного ордера телефонный звонок и вызов адвоката в рамках процедуры задержания не предоставляются. Вам ясны ваши права?"
+    },
+    {
+      "id": "detention_order",
+      "title": "Порядок задержания и залог (Los Angeles)",
+      "copyable": false,
+      "content": "1. Надеть наручники, представиться (жетон / бейджик / удостоверение) и озвучить причину (статью).\n2. Первичный обыск (изъятие оружия/угроз), зачитать Миранду (до 2 раз).\n3. Доставить в КПЗ, установить личность, реализовать права: адвокат (3м ответ / 7м приезд), звонок (3м подготовка + 3м разговор), конф. беседа (до 5м).\n4. При задержании госслужащего — одновременно вызвать прокурора и начальство.\n5. Вторичный обыск, обновление розыска, арест.\n\nТаблица залога (УК ст. 5.5): 1★ = $30,000 | 2★ = $60,000 | 3★ = $90,000 | 4★ = $125,000 | 5★ = запрещён.\nСудимость (УК ст. 2.10): выдаётся от 4★.\nСовокупность (УК ст. 2.4.2): поглощение (макс. 5 лет), исключение — ст. 17.3 после задержания (до 10 лет)."
+    }
+  ]
+}

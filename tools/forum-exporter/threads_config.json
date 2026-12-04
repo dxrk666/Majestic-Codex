@@ -1,0 +1,29 @@
+{
+  "default_repo": "dxrk666/Majestic-Codex",
+  "threads": {
+    "3637184": {
+      "server": "los-angeles",
+      "server_name": "Los Angeles",
+      "code": "UK",
+      "code_name": "Уголовный кодекс"
+    },
+    "3660458": {
+      "server": "los-angeles",
+      "server_name": "Los Angeles",
+      "code": "AK",
+      "code_name": "Административный кодекс"
+    },
+    "3648220": {
+      "server": "los-angeles",
+      "server_name": "Los Angeles",
+      "code": "DK",
+      "code_name": "Дорожный кодекс"
+    },
+    "3642168": {
+      "server": "los-angeles",
+      "server_name": "Los Angeles",
+      "code": "PK",
+      "code_name": "Процессуальный кодекс"
+    }
+  }
+}

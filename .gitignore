@@ -1,0 +1,39 @@
+# Raw forum HTML snapshots & local parser reports
+tools/parser/.raw_html/
+tools/parser/.reports/
+
+# Python environments & caches
+.cache/
+.venv/
+venv/
+tools/parser/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# C++ / CMake / MSVC build & release staging artifacts
+build/
+out/
+dist/
+.vs/
+CMakeUserPresets.json
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.log
+
+# Local portable runtime state
+data_local/
+portable.flag
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini

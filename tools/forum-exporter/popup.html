@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Majestic Codex — Forum Exporter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <img src="icon128.png" alt="Majestic Codex" class="logo" />
+    <div class="hdr-text">
+      <div class="title">MAJESTIC CODEX</div>
+      <div class="subtitle">1-клик синхронизация кодекса</div>
+    </div>
+  </header>
+
+  <section class="card" id="threadCard">
+    <div class="row-between">
+      <span class="label">Текущая тема</span>
+      <span class="pill" id="threadBadge">Определение...</span>
+    </div>
+    <div class="thread-info" id="threadInfo">Откройте тему кодекса на forum.majestic-rp.ru</div>
+
+    <div class="grid-2" id="manualOverride">
+      <label class="field">
+        <span>Сервер (ID)</span>
+        <input id="serverInput" type="text" placeholder="los-angeles" />
+      </label>
+      <label class="field">
+        <span>Кодекс</span>
+        <select id="codeSelect">
+          <option value="UK">УК (UK)</option>
+          <option value="AK">АК (AK)</option>
+          <option value="DK">ДК (DK)</option>
+          <option value="PK">ПК (PK)</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <details id="settingsDetails">
+      <summary>Настройки GitHub (Fine-Grained PAT)</summary>
+      <div class="settings-body">
+        <label class="field">
+          <span>Репозиторий (owner/repo)</span>
+          <input id="repoInput" type="text" placeholder="dxrk666/Majestic-Codex" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Fine-Grained PAT (хранится только локально)</span>
+          <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+        </label>
+        <button id="saveSettingsBtn" class="btn-secondary" type="button">Сохранить настройки</button>
+      </div>
+    </details>
+  </section>
+
+  <button id="exportBtn" class="btn-primary" type="button" disabled>
+    Собрать посты ТС и отправить в GitHub
+  </button>
+
+  <div id="statusBox" class="status hidden"></div>
+  <div id="linksBox" class="links hidden"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: Сообщить о правке в законах
+description: Устаревшая статья, изменённый срок, залог, штраф или ошибка парсинга
+title: "[Сервер] Правка: "
+labels: ["law-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за помощь в поддержании актуальности базы **Majestic Codex**!
+        Если вы перешли сюда по кнопке «Сообщить о правке» из оверлея, основные поля уже заполнены автоматически.
+
+  - type: input
+    id: server
+    attributes:
+      label: Сервер
+      placeholder: "Los Angeles"
+    validations:
+      required: true
+
+  - type: input
+    id: code
+    attributes:
+      label: Кодекс
+      placeholder: "УК / АК / ДК / ПК"
+    validations:
+      required: true
+
+  - type: input
+    id: article
+    attributes:
+      label: Номер статьи / части
+      placeholder: "12.8 ч.2"
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Ссылка на тему форума
+      placeholder: "https://forum.majestic-rp.ru/threads/..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Что изменилось или указано неверно?
+      description: Кратко опишите расхождение (звёзды розыска, срок, штраф, залог, юрисдикция R/F, текст статьи).
+      placeholder: "Например: по ч.2 изменили приоритет розыска с 4★ на 3★ и штраф до $45,000."
+    validations:
+      required: true
+
+  - type: textarea
+    id: forum_quote
+    attributes:
+      label: Актуальная формулировка с форума (опционально)
+      description: Скопируйте точную цитату статьи из темы форума Majestic RP.
+      placeholder: "ч. 2 (F) ..."
+    validations:
+      required: false

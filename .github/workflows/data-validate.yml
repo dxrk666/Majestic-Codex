@@ -1,0 +1,42 @@
+name: Validate Law Databases
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "tools/parser/**"
+      - ".github/workflows/data-validate.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "tools/parser/**"
+      - ".github/workflows/data-validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Schema, Manifest SHA-256 & Parser Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parser dependencies
+        run: python -m pip install --upgrade pip && pip install "beautifulsoup4>=4.12.0"
+
+      - name: Validate server JSON databases & manifest.json
+        run: python tools/parser/build_db.py --validate-only
+
+      - name: Run parser & Unicode glyph coverage unit tests
+        run: python -m unittest discover -s tools/parser/tests -v

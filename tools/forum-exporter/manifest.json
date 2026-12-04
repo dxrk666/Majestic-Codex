@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Majestic Codex — Forum Exporter",
+  "version": "1.0.0",
+  "description": "1-клик экспорт постов автора темы (ТС) с forum.majestic-rp.ru в GitHub Actions sync-laws.yml для обновления базы Majestic Codex.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://forum.majestic-rp.ru/*",
+    "https://api.github.com/*"
+  ],
+  "action": {
+    "default_title": "Majestic Codex — Экспорт кодекса в GitHub",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}

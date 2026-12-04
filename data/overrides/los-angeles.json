@@ -1,0 +1,5 @@
+{
+  "_comment": "Manual overrides for Los Angeles parsed data. Keys in 'parts' use 'CODE:NUMBER:PART' (e.g. 'UK:12.8:ч.1' or 'UK:6.1:'). Keys in 'articles' use 'CODE:NUMBER'.",
+  "articles": {},
+  "parts": {}
+}
