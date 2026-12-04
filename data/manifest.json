@@ -2,14 +2,14 @@
   "schema_version": 1,
   "latest_app_version": "1.0.0",
   "releases_url": "https://github.com/dxrk666/Majestic-Codex/releases",
-  "generated_at": "2026-12-04T21:54:57Z",
+  "generated_at": "2026-12-04T22:27:09Z",
   "servers": [
     {
       "id": "los-angeles",
       "name": "Los Angeles",
       "file": "servers/los-angeles.json",
-      "sha256": "50f849f7754fc5642b203983e88ccc63f39a9ccf4423c8519fd4fae0c17056e5",
-      "updated_at": "2026-12-04T21:04:38Z",
+      "sha256": "97acccd0373765ae338cc603db421f2cbffbd0293e2a7acdae6c0739a2984ff1",
+      "updated_at": "2026-12-04T22:27:08Z",
       "article_count": 424,
       "codes": [
         "UK",

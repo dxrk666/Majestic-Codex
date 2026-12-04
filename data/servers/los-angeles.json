@@ -3,7 +3,7 @@
   "server": {
     "id": "los-angeles",
     "name": "Los Angeles",
-    "updated_at": "2026-12-04T21:04:38Z",
+    "updated_at": "2026-12-04T22:27:08Z",
     "calc_rules": {
       "stars_mode": "max",
       "term_mode": "max",
